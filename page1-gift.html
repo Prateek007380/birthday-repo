@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Didi - Gift Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared-styles.css">
+    <style>
+        .gift-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gift-box {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            perspective: 1000px;
+            animation: bounceIn 0.8s ease-out;
+            cursor: pointer;
+        }
+
+        .gift-body {
+            width: 100%;
+            height: 85%;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fa3 50%, #ffb3c1 100%);
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.4), inset -5px -5px 15px rgba(0, 0, 0, 0.1);
+            transform-style: preserve-3d;
+            transition: all 0.6s ease;
+            position: relative;
+        }
+
+        .gift-box:hover .gift-body {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(255, 107, 157, 0.5), inset -5px -5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .gift-ribbon {
+            position: absolute;
+            background: linear-gradient(90deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+            z-index: 10;
+        }
+
+        .ribbon-horizontal {
+            width: 100%;
+            height: 15px;
+            top: 42.5%;
+        }
+
+        .ribbon-vertical {
+            width: 15px;
+            height: 100%;
+            left: 42.5%;
+        }
+
+        .gift-bow {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            border-radius: 50%;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.5);
+            animation: spin 3s linear infinite;
+        }
+
+        .gift-bow::before,
+        .gift-bow::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            border-radius: 50% 50% 50% 0;
+            top: 5px;
+        }
+
+        .gift-bow::before {
+            left: -20px;
+            transform: rotate(-45deg);
+        }
+
+        .gift-bow::after {
+            right: -20px;
+            transform: rotate(45deg);
+        }
+
+        @keyframes spin {
+            0%, 100% {
+                transform: translateX(-50%) rotateZ(0deg);
+            }
+            50% {
+                transform: translateX(-50%) rotateZ(10deg);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .gift-message {
+            text-align: center;
+            margin-top: 60px;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        .gift-message h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c9b1ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .gift-message p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        .gift-instruction {
+            text-align: center;
+            margin-top: 40px;
+            animation: pulse-text 2s ease-in-out infinite;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        @keyframes pulse-text {
+            0%, 100% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .gift-unwrapping {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .gift-wrapper-piece {
+            position: absolute;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fa3 50%, #ffb3c1 100%);
+            animation: unwrap 0.6s ease-out forwards;
+        }
+
+        .gift-box.unwrapped {
+            animation: openGift 1s ease-out forwards;
+        }
+
+        @keyframes unwrap {
+            to {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty))) rotateZ(var(--rot)) scale(0.5);
+            }
+        }
+
+        @keyframes openGift {
+            0% {
+                transform: scale(1) rotateY(0deg);
+            }
+            100% {
+                transform: scale(0) rotateY(180deg);
+                opacity: 0;
+            }
+        }
+
+        .celebration-emoji {
+            position: absolute;
+            font-size: 3rem;
+            animation: float-up 1.5s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Audio Player (Header) -->
+    <div class="audio-player-header">
+        <button class="audio-btn" id="audioBtn" title="Play Birthday Music">
+            <span class="audio-icon">🎵</span>
+        </button>
+        <p class="page-counter">1 / 5</p>
+    </div>
+
+    <!-- Main Content -->
+    <section class="gift-container">
+        <div class="gift-box" id="giftBox">
+            <div class="gift-body">
+                <div class="gift-ribbon ribbon-horizontal"></div>
+                <div class="gift-ribbon ribbon-vertical"></div>
+                <div class="gift-bow"></div>
+            </div>
+            <div class="gift-unwrapping" id="giftUnwrap"></div>
+        </div>
+
+        <div class="gift-message">
+            <h1>💝 A Special Gift Awaits</h1>
+            <p>Click the gift to unwrap your first surprise...</p>
+        </div>
+
+        <div class="gift-instruction">
+            👆 Click the gift box above 👆
+        </div>
+    </section>
+
+    <audio id="birthdayAudio">
+        <source src="Birthdaysong.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="shared-script.js"></script>
+    <script>
+        const giftBox = document.getElementById('giftBox');
+        let isUnwrapped = false;
+
+        function createConfetti() {
+            for (let i = 0; i < 20; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'celebration-emoji';
+                emoji.textContent = ['🎉', '✨', '💝', '🎊', '🎈'][Math.floor(Math.random() * 5)];
+                emoji.style.left = giftBox.offsetLeft + giftBox.offsetWidth / 2 + 'px';
+                emoji.style.top = giftBox.offsetTop + giftBox.offsetHeight / 2 + 'px';
+                emoji.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+                emoji.style.setProperty('--ty', (Math.random() - 0.5) * 200 + 'px');
+                emoji.style.setProperty('--rot', Math.random() * 360 + 'deg');
+                document.body.appendChild(emoji);
+                setTimeout(() => emoji.remove(), 1500);
+            }
+        }
+
+        giftBox.addEventListener('click', function() {
+            if (!isUnwrapped) {
+                isUnwrapped = true;
+                giftBox.classList.add('unwrapped');
+                createConfetti();
+                
+                setTimeout(() => {
+                    window.location.href = 'page2-cake.html';
+                }, 1000);
+            }
+        });
+
+        // Add cursor pointer on hover
+        giftBox.style.cursor = 'pointer';
+        giftBox.addEventListener('mouseenter', () => {
+            giftBox.style.transform = 'scale(1.05)';
+        });
+        giftBox.addEventListener('mouseleave', () => {
+            giftBox.style.transform = 'scale(1)';
+        });
+    </script>
+</body>
+</html>

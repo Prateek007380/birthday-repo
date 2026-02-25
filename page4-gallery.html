@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Didi - Memories</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared-styles.css">
+    <style>
+        .gallery-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px 40px;
+            overflow-y: auto;
+        }
+
+        /* Photo Grid Layout */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            width: 100%;
+            max-width: 1300px;
+            height: auto;
+            margin-bottom: 40px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: visible;
+            cursor: pointer;
+            box-shadow: 0 15px 50px rgba(255, 107, 157, 0.35);
+            transition: all 0.4s ease;
+            border: 4px solid rgba(255, 255, 255, 0.7);
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            height: auto;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 30px 70px rgba(255, 107, 157, 0.5);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            border-radius: 11px;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .photo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 300px;
+            background: rgba(0, 0, 0, 0.15);
+            transition: background 0.4s ease;
+            z-index: 2;
+            border-radius: 11px;
+        }
+
+        .photo-item h2 {
+            color: white;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 20px 15px;
+            margin: 0;
+            background: linear-gradient(135deg, #ff1493 0%, #d946ef 100%);
+            border-radius: 0 0 11px 11px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .photo-item:hover .photo-overlay {
+            background: rgba(0, 0, 0, 0.35);
+        }
+
+        /* Message Button */
+        .message-btn {
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            border: 3px solid white;
+            color: white;
+            padding: 18px 50px;
+            font-size: 1.15rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            border-radius: 55px;
+            cursor: pointer;
+            box-shadow: 0 12px 40px rgba(255, 107, 157, 0.45);
+            transition: all 0.4s ease;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .message-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 55px rgba(255, 107, 157, 0.6);
+            background: linear-gradient(135deg, #d946ef 0%, #ff1493 100%);
+        }
+
+        .message-btn:active {
+            transform: translateY(-2px);
+        }
+
+        /* Message Modal */
+        .message-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.99);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 80px 70px;
+            max-width: 750px;
+            width: 92%;
+            max-height: 88vh;
+            overflow-y: auto;
+            box-shadow: 0 40px 150px rgba(0, 0, 0, 0.5);
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            z-index: 1000;
+            animation: slideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: none;
+            text-align: center;
+        }
+
+        .message-modal.show {
+            display: block;
+        }
+
+        .message-content {
+            width: 100%;
+        }
+
+        .message-modal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ff1493 0%, #d946ef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 35px;
+            filter: drop-shadow(0 4px 12px rgba(255, 107, 157, 0.35));
+            font-weight: 900;
+        }
+
+        .message-modal p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #2c2c2c;
+            font-weight: 400;
+            margin-bottom: 22px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .message-modal strong {
+            color: #ff1493;
+            font-weight: 700;
+        }
+
+        .message-modal .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #d946ef;
+            margin-top: 40px;
+            line-height: 1.9;
+            font-weight: 600;
+        }
+
+        /* Close Button for Modal */
+        .close-message {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: linear-gradient(135deg, #ff1493 0%, #d946ef 100%);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4);
+        }
+
+        .close-message:hover {
+            transform: rotate(90deg) scale(1.15);
+            box-shadow: 0 12px 35px rgba(255, 20, 147, 0.6);
+        }
+
+        /* Continue Button */
+        .continue-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c9b1ff 100%);
+            border: 3px solid white;
+            color: white;
+            padding: 16px 50px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            border-radius: 55px;
+            cursor: pointer;
+            box-shadow: 0 10px 35px rgba(200, 150, 255, 0.4);
+            transition: all 0.4s ease;
+            z-index: 15;
+            animation: fadeInUp 0.8s ease-out 0.5s both;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            letter-spacing: 0.5px;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 50px rgba(200, 150, 255, 0.5);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translate(-50%, calc(-50% + 50px));
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .photo-grid {
+                height: auto;
+                gap: 20px;
+            }
+
+            .photo-item img {
+                height: 280px;
+            }
+
+            .photo-overlay {
+                height: 280px;
+            }
+
+            .message-modal {
+                padding: 60px 50px;
+            }
+
+            .message-modal h2 {
+                font-size: 2.1rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .photo-grid {
+                height: auto;
+                gap: 18px;
+            }
+
+            .photo-item img {
+                height: 260px;
+            }
+
+            .photo-overlay {
+                height: 260px;
+            }
+
+            .message-modal {
+                padding: 50px 45px;
+            }
+
+            .message-modal h2 {
+                font-size: 2rem;
+            }
+
+            .message-modal p {
+                font-size: 1.05rem;
+                line-height: 1.9;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .gallery-container {
+                padding: 50px 20px 30px;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+                height: auto;
+                min-height: 300px;
+                margin-bottom: 30px;
+                gap: 15px;
+            }
+
+            .message-modal {
+                padding: 40px 35px;
+                max-width: 90%;
+                max-height: 80vh;
+            }
+
+            .message-modal h2 {
+                font-size: 1.75rem;
+                margin-bottom: 25px;
+            }
+
+            .message-modal p {
+                font-size: 1rem;
+                line-height: 1.8;
+                margin-bottom: 18px;
+            }
+
+            .message-btn {
+                padding: 15px 40px;
+                font-size: 1.05rem;
+            }
+
+            .continue-btn {
+                padding: 14px 40px;
+                font-size: 1.05rem;
+            }
+
+            .close-message {
+                width: 45px;
+                height: 45px;
+                font-size: 1.7rem;
+                top: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-container {
+                padding: 40px 16px 25px;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+                height: auto;
+                min-height: 250px;
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+
+            .message-modal {
+                padding: 30px 24px;
+                border-radius: 20px;
+            }
+
+            .message-modal h2 {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+
+            .message-modal p {
+                font-size: 0.95rem;
+                line-height: 1.7;
+                margin-bottom: 14px;
+            }
+
+            .message-btn {
+                padding: 12px 30px;
+                font-size: 0.95rem;
+                margin-bottom: 20px;
+            }
+
+            .continue-btn {
+                padding: 12px 30px;
+                font-size: 0.95rem;
+            }
+
+            .close-message {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+                top: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Audio Player (Header) -->
+    <div class="audio-player-header">
+        <button class="audio-btn" id="audioBtn" title="Play Birthday Music">
+            <span class="audio-icon">🎵</span>
+        </button>
+        <p class="page-counter">4 / 5</p>
+    </div>
+
+    <!-- Gallery Container -->
+    <div class="gallery-container">
+        <!-- Photo Grid - 3 Photos Full Page -->
+        <div class="photo-grid">
+            <div class="photo-item" id="photo1">
+                <img src="photo1.jpeg" alt="Memory 1">
+                <div class="photo-overlay"></div>
+                <h2><b>PYAARI GUDIYA</b></h2>
+            </div>
+               
+
+            <div class="photo-item" id="photo2">
+                <img src="photo2.jpeg" alt="Memory 2">
+                <div class="photo-overlay"></div>
+                <h2><b>BIRTHDAY GIRL</b></h2>
+            </div>
+               
+
+            <div class="photo-item" id="photo3">
+                <img src="photo3.jpeg" alt="Memory 3">
+                <div class="photo-overlay"></div>
+                <h2><b>LOVE YOU</b></h2>
+            </div>
+                
+        </div>
+
+        <!-- Message Button -->
+        <button class="message-btn" id="messageBtn">💌 Open The Special Message </button>
+
+        <!-- Message Modal -->
+        <div class="message-modal" id="messageModal">
+            <button class="close-message" id="closeMessage">&times;</button>
+            <div class="message-content">
+                <h2>💌 A Special Message for Didi</h2>
+                <p><strong>Dear Didi,</strong></p>
+                <p>
+                   "Meri pyari Didi, tum meri zindagi ki sabse khoobsurat blessing ho… har din tumhari muskaan meri duniya ko khushiyon se bhar deti hai. You are not just my sister, you are my best friend, meri guide aur meri strength. Tumhari khushi meri sabse badi dua hai, aur tumhari har ek wish poori ho yeh meri dil se dua hai. Happy Birthday meri pyari behena , may your life shine with love, laughter, and endless celebrations… 🎂🎉💖
+                </p>
+                
+                <p>
+                   . Your kindness, strength, humor, and generous heart 
+                    make you a treasure to everyone who knows you. 
+                </p>
+                <p><strong>Wishing you a year filled with endless joy, amazing adventures, and all the love you deserve!</strong></p>
+                <p class="signature">With all our love and admiration,<br>Tumhara Pyara Bhai 💕</p>
+            </div>
+        </div>
+
+        <!-- Continue Button -->
+        <button class="continue-btn" id="continueBtn">Continue to Grand Finale 🎆</button>
+    </div>
+
+    <audio id="birthdayAudio">
+        <source src="Birthdaysong.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="shared-script.js"></script>
+    <script>
+        const messageBtn = document.getElementById('messageBtn');
+        const messageModal = document.getElementById('messageModal');
+        const closeMessage = document.getElementById('closeMessage');
+        const continueBtn = document.getElementById('continueBtn');
+
+        messageBtn.addEventListener('click', () => {
+            messageModal.classList.add('show');
+        });
+
+        closeMessage.addEventListener('click', () => {
+            messageModal.classList.remove('show');
+        });
+
+        // Click modal to close
+        messageModal.addEventListener('click', (e) => {
+            if (e.target === messageModal) {
+                messageModal.classList.remove('show');
+            }
+        });
+
+        continueBtn.addEventListener('click', () => {
+            window.location.href = 'page5-finale.html';
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMessage.click();
+            }
+        });
+    </script>
+</body>
+</html>

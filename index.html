@@ -1,0 +1,240 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Didi - Welcome</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared-styles.css">
+    <style>
+        .welcome-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            z-index: 2;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .welcome-content {
+            max-width: 700px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .welcome-emoji {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .welcome-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 50%, #ff85c1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            text-shadow: 
+                0 8px 16px rgba(255, 20, 147, 0.4),
+                0 20px 40px rgba(200, 100, 200, 0.3);
+            filter: drop-shadow(0 4px 12px rgba(255, 107, 157, 0.5));
+            -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.3);
+        }
+
+        .welcome-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #ffffff;
+            font-weight: 300;
+            margin-bottom: 40px;
+            line-height: 1.4;
+            text-shadow: 
+                0 2px 8px rgba(0, 0, 0, 0.2),
+                0 4px 15px rgba(200, 100, 200, 0.3);
+            filter: drop-shadow(0 3px 8px rgba(255, 107, 157, 0.4));
+        }
+
+        .welcome-description {
+            font-size: 1.1rem;
+            color: #ffffff;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            font-weight: 300;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .start-button {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c9b1ff 100%);
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            color: white;
+            padding: 20px 60px;
+            font-size: 1.3rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(200, 150, 255, 0.3);
+            animation: fadeInUp 1s ease-out 0.4s both;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .start-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(200, 150, 255, 0.4);
+        }
+
+        .start-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .welcome-note {
+            margin-top: 60px;
+            font-size: 0.95rem;
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }            font-weight: 300;
+            animation: fadeIn 1.2s ease-out 0.6s both;
+        }
+
+        .heart-decoration {
+            display: inline-block;
+            animation: pulse-heart 1.5s ease-in-out infinite;
+            margin: 0 5px;
+        }
+
+        @keyframes pulse-heart {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .welcome-emoji {
+                font-size: 4rem;
+            }
+
+            .welcome-title {
+                font-size: 2.5rem;
+            }
+
+            .welcome-subtitle {
+                font-size: 1.4rem;
+            }
+
+            .welcome-description {
+                font-size: 1rem;
+            }
+
+            .start-button {
+                padding: 16px 45px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-emoji {
+                font-size: 3rem;
+            }
+
+            .welcome-title {
+                font-size: 1.8rem;
+            }
+
+            .welcome-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .welcome-description {
+                font-size: 0.95rem;
+                margin-bottom: 30px;
+            }
+
+            .start-button {
+                padding: 14px 35px;
+                font-size: 1rem;
+            }
+
+            .welcome-note {
+                font-size: 0.85rem;
+                margin-top: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Audio Player (Header) -->
+    <div class="audio-player-header">
+        <button class="audio-btn" id="audioBtn" title="Play Birthday Music">
+            <span class="audio-icon">🎵</span>
+        </button>
+        <p class="page-counter">Welcome</p>
+    </div>
+
+    <!-- Welcome Section -->
+    <section class="welcome-container">
+        <div class="welcome-content">
+            <div class="welcome-emoji">🎂💝🎉</div>
+            
+            <h1 class="welcome-title">Happy Birthday Didi!</h1>
+            
+            <p class="welcome-subtitle">
+                A journey of love, surprises, and celebration awaits you
+            </p>
+
+            <p class="welcome-description">
+   Yeh birthday celebration bharpur hai magical surprises, pyari animations aur dil se likhe messages se… har ek page ek naya andaaz hai celebrate karne ka tumhe – meri sabse pyari behena, jo hamari zindagi ki sabse khoobsurat blessing ho."
+            </p>
+
+            <button class="start-button" id="startBtn"> Let's Begin The Celebration</button>
+
+            <p class="welcome-note">
+                <span class="heart-decoration">💕</span>
+                Click to open your first surprise
+                <span class="heart-decoration">💕</span>
+            </p>
+        </div>
+    </section>
+
+    <audio id="birthdayAudio">
+        <source src="Birthdaysong.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="shared-script.js"></script>
+    <script>
+        const startBtn = document.getElementById('startBtn');
+        
+        startBtn.addEventListener('click', function() {
+            window.location.href = 'page1-gift.html';
+        });
+    </script>
+</body>
+</html>

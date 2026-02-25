@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Didi - Teddy Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared-styles.css">
+    <style>
+        .teddy-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            z-index: 2;
+            padding: 40px 20px;
+            overflow: hidden;
+        }
+
+        .teddy {
+            font-size: 150px;
+            animation: bounceIn 0.8s ease-out;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 10px 30px rgba(255, 182, 193, 0.4));
+        }
+
+        .teddy:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0) translateY(50px);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .teddy-message {
+            margin-top: 40px;
+            text-align: center;
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+
+        .teddy-message h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c9b1ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .teddy-message p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .instruction {
+            font-size: 1rem;
+            color: var(--text-light);
+            animation: pulse-text 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-text {
+            0%, 100% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            user-select: none;
+            animation: floatUp 3s ease-out forwards;
+            z-index: 3;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0) scale(1) rotateZ(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) translateX(var(--tx)) scale(0) rotateZ(360deg);
+            }
+        }
+
+        .continue-btn {
+            margin-top: 50px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c9b1ff 100%);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            color: white;
+            padding: 15px 45px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(200, 150, 255, 0.3);
+            transition: all 0.4s ease;
+            animation: fadeIn 0.8s ease-out 1.2s both;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(200, 150, 255, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .teddy {
+                font-size: 120px;
+            }
+
+            .teddy-message h1 {
+                font-size: 1.8rem;
+            }
+
+            .teddy-message p {
+                font-size: 1rem;
+            }
+
+            .heart {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .teddy {
+                font-size: 80px;
+            }
+
+            .teddy-message h1 {
+                font-size: 1.4rem;
+            }
+
+            .teddy-message p {
+                font-size: 0.95rem;
+            }
+
+            .heart {
+                font-size: 1.2rem;
+            }
+
+            .instruction {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Audio Player (Header) -->
+    <div class="audio-player-header">
+        <button class="audio-btn" id="audioBtn" title="Play Birthday Music">
+            <span class="audio-icon">🎵</span>
+        </button>
+        <p class="page-counter">3 / 5</p>
+    </div>
+
+    <!-- Main Content -->
+    <section class="teddy-container">
+        <div class="teddy" id="teddy">🧸</div>
+
+        <div class="teddy-message">
+            <h1> Teddy Bear's Love</h1>
+            <p>Click the teddy to release endless hearts of love</p>
+            <p class="instruction">👆 Click the bear 👆</p>
+        </div>
+
+        <button class="continue-btn" id="continueBtn">Continue to Memories →</button>
+    </section>
+
+    <audio id="birthdayAudio">
+        <source src="Birthdaysong.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="shared-script.js"></script>
+    <script>
+        const teddy = document.getElementById('teddy');
+        const continueBtn = document.getElementById('continueBtn');
+        let hasReleaseHearts = false;
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            
+            const startX = Math.random() * window.innerWidth;
+            heart.style.left = startX + 'px';
+            heart.style.top = window.innerHeight + 'px';
+            
+            const tx = (Math.random() - 0.5) * 400;
+            heart.style.setProperty('--tx', tx + 'px');
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        function releaseHearts() {
+            if (!hasReleaseHearts) {
+                hasReleaseHearts = true;
+                
+                // Create many hearts
+                for (let i = 0; i < 200; i++) {
+                    setTimeout(() => {
+                        createHeart();
+                    }, i * 20);
+                }
+
+                // Show continue button after hearts start
+                setTimeout(() => {
+                    continueBtn.style.display = 'block';
+                }, 500);
+            }
+        }
+
+        teddy.addEventListener('click', releaseHearts);
+
+        // Also release hearts on page load after a delay
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                // Don't auto-release, let user click
+            }, 1500);
+        });
+
+        continueBtn.addEventListener('click', function() {
+            window.location.href = 'page4-gallery.html';
+        });
+
+        continueBtn.style.display = 'none';
+    </script>
+</body>
+</html>
